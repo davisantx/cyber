@@ -1,7 +1,7 @@
 # Dependencies and local build artifacts
 _site/
 game/node_modules/
-game/dist/
+prototype/node_modules/
 game/.build-check/
 game/.edge-profile/
 game/test-results/
