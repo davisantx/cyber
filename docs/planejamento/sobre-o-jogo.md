@@ -1,13 +1,9 @@
----
-aliases: [documentacao cyber-psoc]
-tags: [cyber, ads, psoc]
-data: 09/10/2026
-status: write
----
-# PSOC Docs
+# Sobre o jogo
 
-- [01 - Busca de uma metodologia coerente para a organização do processo de Software](../pesquisa/01-busca-metodologia.md)
+- Possivelmente comprar sprites
+  - Avaliar opções disponíveis
+  - Juntar dinheiro para comprar
 
-- [02 - Fontes bibliográficas sobre fake news e educação](../pesquisa/fontes-bibliograficas.md)
+- Detalhar as características de interface (UI/UX) do jogo
 
-- [Documentação e execução do jogo atual](../../game/README.md)
+- 
