@@ -7,6 +7,7 @@ const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
 
 const GAME_DIST_DIR = path.join(ROOT_DIR, 'game', 'dist');
+const PROTOTYPE_DIST_DIR = path.join(ROOT_DIR, 'prototype', 'dist');
 const SLIDES_DIR = path.join(ROOT_DIR, 'slides');
 const CUSTOM_INDEX_FILE = path.join(ROOT_DIR, 'index.html');
 const OUTPUT_DIR = path.join(ROOT_DIR, '_site');
@@ -291,6 +292,14 @@ function main() {
   // 2. Redirecionamento conveniente em _site/game/index.html -> ./dist/index.html
   fs.writeFileSync(path.join(OUTPUT_DIR, 'game', 'index.html'), renderGameRedirectHtml(), 'utf8');
 
+  // 2b. Copia o protótipo (se prototype/dist/index.html existir) para _site/prototype/dist/
+  const hasPrototype = fs.existsSync(path.join(PROTOTYPE_DIST_DIR, 'index.html'));
+  if (hasPrototype) {
+    const prototypeOutDir = path.join(OUTPUT_DIR, 'prototype', 'dist');
+    copyDirFiltered(PROTOTYPE_DIST_DIR, prototypeOutDir, false);
+    fs.writeFileSync(path.join(OUTPUT_DIR, 'prototype', 'index.html'), renderGameRedirectHtml(), 'utf8');
+  }
+
   // 3. Copia slides/ (se existir) para _site/slides/
   const slidesOutDir = path.join(OUTPUT_DIR, 'slides');
   if (fs.existsSync(SLIDES_DIR)) {
@@ -312,6 +321,10 @@ function main() {
   console.log('  - /index.html');
   console.log('  - /game/dist/index.html');
   console.log('  - /game/index.html (redireciona para /game/dist/index.html)');
+  if (hasPrototype) {
+    console.log('  - /prototype/dist/index.html');
+    console.log('  - /prototype/index.html (redireciona para /prototype/dist/index.html)');
+  }
   if (discoveredSlides.length === 0) {
     console.log('  - (nenhum slide encontrado em slides/)');
   } else {
